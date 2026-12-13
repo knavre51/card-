@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Merry Christmas</title>
+<meta name="claude:search" content="An animated Christmas greeting card page. A gift box opens to reveal a name written letter by letter under falling snow, a twinkling decorated tree, aurora sky, flying sleigh and a jingle. Visitors type a name, sender and wish style to personalise it and copy a link to share. Similar to a Christmas e-card.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--sky1:#07121f;--sky2:#12304a;--gold:#f4d58d;--red:#d63c3c;--snow:#f4f8fb;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(ellipse at 50% 0%,var(--sky2),var(--sky1) 75%) fixed var(--sky1);color:var(--snow);font-family:"Cormorant Garamond",Georgia,serif;overflow-x:hidden}
+.aurora{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.aurora i{position:absolute;width:70vw;height:40vh;border-radius:50%;filter:blur(70px);opacity:.28;animation:drift 14s ease-in-out infinite alternate}
+.aurora i:nth-child(1){background:#2fe0a0;top:-8vh;left:-10vw}
+.aurora i:nth-child(2){background:#7b5cff;top:0;right:-15vw;animation-delay:-6s}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+main{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 20px 40px;text-align:center;opacity:0;transition:opacity 1s}
+body.open main{opacity:1}
+.merry{font-size:clamp(1.4rem,4.5vw,2.2rem);font-style:italic;color:var(--gold);letter-spacing:.05em;margin:0}
+.name{font-family:"Pinyon Script","Snell Roundhand",cursive;font-size:clamp(3.4rem,15vw,9rem);line-height:1.15;margin:.05em 0 .1em;color:var(--gold);text-shadow:0 0 18px rgba(244,213,141,.55),0 0 55px rgba(214,60,60,.4);max-width:100%;overflow-wrap:anywhere}
+.name span{display:inline-block;opacity:0;transform:translateY(-40px) rotate(-8deg) scale(.6)}
+body.open .name span{animation:drop .8s cubic-bezier(.2,1.4,.4,1) forwards}
+.name .sp{width:.3em}
+.wish{font-size:clamp(1.15rem,3vw,1.55rem);max-width:28em;margin:0 auto;line-height:1.5}
+.from{font-size:1.3rem;font-style:italic;color:var(--gold);margin:.6em 0 0}
+.tree{width:min(230px,52vw);height:auto;margin:6px 0 0;overflow:visible;filter:drop-shadow(0 0 30px rgba(244,213,141,.25))}
+.tree .light{animation:twinkle 1.6s ease-in-out infinite}
+.tree .star{transform-origin:100px 21px;animation:spin 5s linear infinite;filter:drop-shadow(0 0 10px #ffe27a)}
+.panel{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px;padding:16px;max-width:640px;border:1px solid rgba(244,213,141,.3);border-radius:22px;background:rgba(255,255,255,.06);backdrop-filter:blur(6px)}
+.panel input,.panel select{font:inherit;font-size:1.15rem;padding:9px 16px;border-radius:999px;border:1px solid rgba(244,213,141,.5);background:rgba(10,20,34,.7);color:var(--snow);min-width:0;width:min(200px,80vw);text-align:center}
+.panel select{width:auto}
+button{font:inherit;font-size:1.15rem;font-weight:700;padding:9px 20px;border-radius:999px;border:0;cursor:pointer;background:var(--red);color:#fff;transition:transform .15s,background .15s}
+button:hover{background:#e5504f;transform:translateY(-2px)}
+button.alt{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+button.alt:hover{background:rgba(244,213,141,.15)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.note{flex-basis:100%;margin:0;font-size:1rem;min-height:1.2em;color:var(--gold)}
+.sleigh{position:fixed;top:9%;left:-25%;z-index:1;font-size:2.2rem;animation:fly 24s linear 5s infinite;pointer-events:none}
+.sleigh span{display:inline-block;transform:scaleX(-1)}
+#gift{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(ellipse at 50% 30%,var(--sky2),var(--sky1) 80%);transition:opacity 1s .5s,visibility 0s 1.5s;padding:20px;text-align:center}
+body.open #gift{opacity:0;visibility:hidden}
+#gift h2{font-size:clamp(1.5rem,5vw,2.3rem);font-style:italic;font-weight:500;color:var(--gold);margin:0}
+#giftbtn{background:none;padding:0;border-radius:12px;animation:shake 2.4s ease-in-out infinite}
+#giftbtn:hover{background:none;transform:scale(1.05)}
+.lid{transition:transform .9s cubic-bezier(.3,1.3,.5,1),opacity .9s}
+body.open .lid{transform:translateY(-120px) rotate(-18deg);opacity:0}
+body.open #giftbtn{animation:none}
+@keyframes drop{to{opacity:1;transform:none}}
+@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes spin{to{transform:rotateY(360deg)}}
+@keyframes drift{to{transform:translate(12vw,6vh) scale(1.2)}}
+@keyframes fly{from{transform:translate(0,0)}50%{transform:translate(65vw,-28px)}to{transform:translate(135vw,8px)}}
+@keyframes shake{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-5deg)}80%{transform:rotate(5deg)}85%{transform:rotate(-4deg)}90%{transform:rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.aurora i,.sleigh,#giftbtn,.tree .light,.tree .star{animation:none}body.open .name span{animation-duration:.01s}}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="sleigh" aria-hidden="true"><span>🦌🦌🛷</span></div>
+
+<div id="gift">
+  <h2 id="cap">A Christmas gift for you</h2>
+  <button id="giftbtn" aria-label="Open the gift">
+    <svg width="190" height="190" viewBox="0 0 190 190">
+      <rect x="25" y="85" width="140" height="90" rx="6" fill="#c92f3a"/>
+      <rect x="86" y="85" width="18" height="90" fill="#f4d58d"/>
+      <g class="lid"><rect x="15" y="60" width="160" height="30" rx="6" fill="#e0424d"/>
+        <rect x="86" y="60" width="18" height="30" fill="#f4d58d"/>
+        <path d="M95 60C70 25 40 40 62 58ZM95 60C120 25 150 40 128 58Z" fill="#f4d58d"/></g>
+    </svg>
+  </button>
+  <p style="margin:0;font-size:1.2rem">Tap the gift to open it</p>
+</div>
+
+<main>
+  <p class="merry">Merry Christmas</p>
+  <h1 class="name" id="name" aria-live="polite"></h1>
+  <p class="wish" id="wish"></p>
+  <p class="from" id="from"></p>
+  <svg class="tree" viewBox="0 0 200 250" role="img" aria-label="A decorated Christmas tree">
+    <polygon class="star" points="100,4 106,18 121,18 109,27 114,42 100,33 86,42 91,27 79,18 94,18" fill="#ffe27a"/>
+    <polygon points="100,30 150,100 50,100" fill="#1d5c45"/>
+    <polygon points="100,70 165,150 35,150" fill="#226b50"/>
+    <polygon points="100,110 180,205 20,205" fill="#287a5a"/>
+    <path d="M62 82Q100 98 138 82M48 132Q100 152 152 132M32 184Q100 208 168 184" fill="none" stroke="#f4d58d" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+    <rect x="88" y="205" width="24" height="30" fill="#6b4226"/>
+    <g id="lights"></g>
+  </svg>
+  <form class="panel" id="form">
+    <input id="input" type="text" maxlength="24" placeholder="Their name" aria-label="Name to wish" autocomplete="off">
+    <input id="sender" type="text" maxlength="24" placeholder="From (optional)" aria-label="Your name" autocomplete="off">
+    <select id="style" aria-label="Wish style"><option>Warm</option><option>Joyful</option><option>Peaceful</option></select>
+    <button type="submit">Send the wish</button>
+    <button type="button" class="alt" id="copy">Copy link</button>
+    <button type="button" class="alt" id="mute">Music: on</button>
+    <p class="note" id="note" role="status"></p>
+  </form>
+</main>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var nameEl=$('name'),input=$('input'),opened=false;
+  var wishes={
+    Warm:'Wishing you a season full of warmth, laughter and sweet moments with the people you love.',
+    Joyful:'May your days be merry and bright, your table full, and your heart even fuller.',
+    Peaceful:'May the quiet magic of Christmas bring you peace, hope and everything you’ve been wishing for.'
+  };
+  function hashName(){try{return decodeURIComponent(location.hash.slice(1)).replace(/-/g,' ').trim()}catch(e){return ''}}
+  function show(n){
+    n=(n||'').trim()||'Friend';
+    nameEl.textContent='';
+    Array.from(n).forEach(function(ch,i){
+      var s=document.createElement('span');
+      if(ch===' '){s.className='sp';s.innerHTML='&nbsp;'}else s.textContent=ch;
+      s.style.animationDelay=(.5+i*.09)+'s';
+      nameEl.appendChild(s);
+    });
+    nameEl.setAttribute('aria-label',n);
+    $('cap').textContent='A Christmas gift for '+n;
+    document.title='Merry Christmas, '+n;
+    $('wish').textContent=wishes[$('style').value];
+    var f=$('sender').value.trim();
+    $('from').textContent=f?'With love, '+f:'';
+    var slug=n.replace(/\s+/g,'-');
+    try{if(/^[A-Za-z0-9-]+$/.test(slug)&&n!=='Friend')location.hash=slug;else if(n==='Friend')history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+    if(opened)burst(innerWidth/2,innerHeight*.35);
+  }
+  var hn=hashName();if(hn)input.value=hn;
+  $('form').addEventListener('submit',function(e){e.preventDefault();show(input.value)});
+  $('style').addEventListener('change',function(){$('wish').textContent=wishes[this.value]});
+  $('copy').addEventListener('click',function(){
+    var ok=false;
+    try{navigator.clipboard.writeText(location.href).then(function(){$('note').textContent='Link copied. Share it with '+(input.value.trim()||'your friend')+'.'},function(){$('note').textContent='Copy the link from your address bar to share.'});ok=true}catch(e){}
+    if(!ok)$('note').textContent='Copy the link from your address bar to share.';
+  });
+
+  // tree lights and ornaments
+  var g=$('lights'),cols=['#ff5a5a','#ffe27a','#6ecbff','#ff9ee0','#ffffff'],NS='http://www.w3.org/2000/svg';
+  var tiers=[[30,100,50,150],[70,150,35,165],[110,205,20,180]];
+  for(var i=0;i<56;i++){
+    var t=tiers[i%3],y=t[0]+10+Math.random()*(t[1]-t[0]-16),f=(y-t[0])/(t[1]-t[0]),half=(t[3]-100)*f*.85;
+    var x=100+(Math.random()*2-1)*half,c=document.createElementNS(NS,'circle'),big=i%7===0;
+    c.setAttribute('cx',x.toFixed(1));c.setAttribute('cy',y.toFixed(1));c.setAttribute('r',big?5:2.6);
+    c.setAttribute('fill',cols[i%cols.length]);
+    if(!big){c.setAttribute('class','light');c.style.animationDelay=(Math.random()*1.6).toFixed(2)+'s'}
+    g.appendChild(c);
+  }
+
+  // canvas: stars, snow, bursts
+  var cv=$('fx'),cx=cv.getContext('2d'),W,H,flakes=[],stars=[],bits=[];
+  var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+  addEventListener('resize',size);size();
+  for(var k=0;k<120;k++)flakes.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3,s:.4+Math.random()*1.2,d:Math.random()*6});
+  for(k=0;k<70;k++)stars.push({x:Math.random()*W,y:Math.random()*H*.6,p:Math.random()*6});
+  function burst(x,y){
+    if(still)return;
+    for(var k=0;k<80;k++){var a=Math.random()*6.283,v=2+Math.random()*7;
+      bits.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,c:cols[k%cols.length],l:70+Math.random()*50})}
+  }
+  addEventListener('pointerdown',function(e){if(opened&&e.target.closest('.panel')==null)burst(e.clientX,e.clientY)});
+  function frame(t){
+    cx.clearRect(0,0,W,H);
+    stars.forEach(function(s){cx.fillStyle='rgba(255,255,255,'+(.3+.5*Math.abs(Math.sin(t/900+s.p)))+')';cx.fillRect(s.x,s.y,2,2)});
+    cx.fillStyle='rgba(255,255,255,.85)';
+    flakes.forEach(function(f){
+      f.y+=f.s;f.x+=Math.sin(t/1200+f.d)*.5;
+      if(f.y>H+5){f.y=-5;f.x=Math.random()*W}
+      cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fill();
+    });
+    bits=bits.filter(function(b){return b.l-->0});
+    bits.forEach(function(b){b.x+=b.vx;b.y+=b.vy;b.vy+=.15;b.vx*=.985;cx.fillStyle=b.c;cx.fillRect(b.x,b.y,5,5)});
+    if(!still)requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  // music: a gentle bell jingle (public-domain tune), synthesised in the browser
+  var ac,on=true,timer,E=329.63,G=392,C=261.63,D=293.66,F=349.23,B=.3;
+  var seq=[[E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1.5],[D,.5],[E,4],[F,1],[F,1],[F,1.5],[F,.5],[F,1],[E,1],[E,1],[E,.5],[E,.5],[E,1],[D,1],[D,1],[E,1],[D,2],[G,2]];
+  function tone(f,t,d){[1,2.01].forEach(function(m,i){
+    var o=ac.createOscillator(),gn=ac.createGain();
+    o.type=i?'sine':'triangle';o.frequency.value=f*m*2;
+    gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(i?.03:.09,t+.01);
+    gn.gain.exponentialRampToValueAtTime(.001,t+d+.3);
+    o.connect(gn);gn.connect(ac.destination);o.start(t);o.stop(t+d+.35)})}
+  function song(){
+    if(!on)return;
+    var t=ac.currentTime+.1;
+    seq.forEach(function(n){tone(n[0],t,n[1]*B*.9);t+=n[1]*B});
+    timer=setTimeout(song,(t-ac.currentTime+2)*1000);
+  }
+  function startMusic(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();song()}catch(e){}}
+  $('mute').addEventListener('click',function(){
+    on=!on;this.textContent='Music: '+(on?'on':'off');
+    clearTimeout(timer);if(on&&opened)startMusic();
+  });
+
+  // open the gift
+  $('giftbtn').addEventListener('click',function(){
+    if(opened)return;opened=true;
+    document.body.classList.add('open');
+    show(input.value);
+    setTimeout(function(){burst(innerWidth*.25,innerHeight*.4);burst(innerWidth*.75,innerHeight*.4)},700);
+    if(on)startMusic();
+  });
+  nameEl.textContent=hn||'Friend';
+  $('cap').textContent=hn?'A Christmas gift for '+hn:'A Christmas gift for you';
+})();
+</script>
+</body>
+</html>
